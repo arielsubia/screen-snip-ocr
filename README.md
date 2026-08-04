@@ -6,21 +6,7 @@ A serverless application that extracts text from screen captures using AWS manag
 
 ## Architecture
 
-This project is built entirely on **AWS Serverless** services — no servers to manage, scale, or patch:
-
-```
-┌─────────────┐     ┌──────────────┐     ┌────────────┐     ┌─────────────┐
-│  CloudFront │────▶│  API Gateway │────▶│   Lambda   │────▶│  Textract   │
-│   (HTTPS)   │     │  (HTTP API)  │     │ (Python)   │     │   (OCR)     │
-└─────────────┘     └──────────────┘     └────────────┘     └─────────────┘
-       │
-       │  Static Assets
-       ▼
-┌─────────────┐
-│     S3      │
-│  (Frontend) │
-└─────────────┘
-```
+![Architecture Diagram](docs/architecture.png)
 
 ## AWS Services Used
 
