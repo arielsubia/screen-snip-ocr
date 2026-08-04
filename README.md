@@ -2,6 +2,8 @@
 
 A serverless application that extracts text from screen captures using AWS managed services. Capture any area of your screen during live classes, meetings, or presentations and instantly get the text content via OCR.
 
+> This project was built during the **Dev Days Workshop** at the AWS offices in Buenos Aires, Argentina in July 2026.
+
 ## Architecture
 
 This project is built entirely on **AWS Serverless** services — no servers to manage, scale, or patch:
@@ -104,6 +106,16 @@ For personal use, this application runs within or near the AWS Free Tier:
 
 Typical cost for moderate use (10-50 captures/day): **$1-3/month**.
 
-## License
+## Known Issues & Improvements
 
-MIT
+For a list of known issues and planned improvements, see the [open issues](https://github.com/arielsubia/screen-snip-ocr/issues).
+
+## Roadmap
+
+This project started as an idea during the Dev Days Workshop and became a functional prototype in just a few hours. The next phase focuses on making it production-ready and professionally relevant:
+
+- CI/CD pipeline with GitHub Actions (build, test, deploy to staging/prod)
+- Multi-environment setup (staging and production stacks)
+- Automated testing (unit tests with mocked Textract, integration tests against staging)
+- Infrastructure validation (`sam validate`, `cfn-lint`)
+- Frontend improvements and error handling refinements
