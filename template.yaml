@@ -1,0 +1,48 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Screen Snip OCR - Extract text from screen captures using Amazon Textract
+
+Globals:
+  Function:
+    Timeout: 30
+    Runtime: python3.12
+    MemorySize: 256
+
+Resources:
+  ExtractTextFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/extract_text/
+      Handler: app.lambda_handler
+      Policies:
+        - TextractPolicy: {}
+      Events:
+        ExtractText:
+          Type: HttpApi
+          Properties:
+            Path: /extract
+            Method: post
+            ApiId: !Ref ScreenSnipApi
+
+  ScreenSnipApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: prod
+      CorsConfiguration:
+        AllowOrigins:
+          - "*"
+        AllowHeaders:
+          - Content-Type
+          - Authorization
+        AllowMethods:
+          - POST
+          - OPTIONS
+        MaxAge: 600
+
+Outputs:
+  ApiEndpoint:
+    Description: API Gateway endpoint URL
+    Value: !Sub "https://${ScreenSnipApi}.execute-api.${AWS::Region}.amazonaws.com/prod/extract"
+  ExtractTextFunction:
+    Description: Lambda function ARN
+    Value: !GetAtt ExtractTextFunction.Arn

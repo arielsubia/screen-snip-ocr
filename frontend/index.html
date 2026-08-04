@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screen Snip OCR</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar: capture history -->
+        <aside class="sidebar" id="sidebar">
+            <h2>Historial</h2>
+            <ul id="history-list" aria-label="Historial de capturas"></ul>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <header class="toolbar">
+                <h1>Screen Snip OCR</h1>
+                <div class="toolbar-actions">
+                    <button id="btn-capture" class="btn btn-primary" aria-label="Capturar pantalla">
+                        <span class="icon">&#9986;</span> Capturar
+                    </button>
+                    <label class="btn btn-primary" aria-label="Subir imagen" style="cursor:pointer;">
+                        Subir imagen
+                        <input type="file" id="btn-upload" accept="image/*" hidden>
+                    </label>
+                    <button id="btn-new" class="btn" aria-label="Nueva captura">Nueva</button>
+                </div>
+            </header>
+
+            <div class="workspace">
+                <!-- Preview panel -->
+                <section class="preview-panel" id="preview-panel">
+                    <p class="placeholder" id="placeholder-text">
+                        Haz clic en "Capturar" para tomar una captura de pantalla y seleccionar un área.
+                    </p>
+                    <img id="preview-image" class="preview-image" alt="Vista previa de la captura" hidden>
+                </section>
+
+                <!-- Text output panel -->
+                <section class="text-panel">
+                    <div class="text-panel-header">
+                        <span>Texto extraído</span>
+                        <div class="text-actions">
+                            <button id="btn-copy" class="btn btn-sm" aria-label="Copiar texto">Copiar</button>
+                            <button id="btn-delete-line" class="btn btn-sm" aria-label="Borrar línea actual">Borrar línea</button>
+                            <button id="btn-clear" class="btn btn-sm" aria-label="Limpiar texto">Limpiar</button>
+                        </div>
+                    </div>
+                    <textarea id="extracted-text" class="extracted-text" 
+                              placeholder="El texto extraído aparecerá aquí..." 
+                              aria-label="Texto extraído"></textarea>
+                </section>
+            </div>
+
+            <!-- Loading spinner -->
+            <div id="loading-overlay" class="loading-overlay" hidden aria-live="polite">
+                <div class="spinner" role="status">
+                    <span class="sr-only">Procesando imagen...</span>
+                </div>
+                <p>Extrayendo texto...</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Fullscreen overlay for area selection -->
+    <div id="selection-overlay" class="selection-overlay" hidden>
+        <canvas id="selection-canvas" class="selection-canvas"></canvas>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

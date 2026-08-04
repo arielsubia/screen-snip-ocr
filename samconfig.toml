@@ -1,0 +1,12 @@
+# Configuration for sam deploy --guided
+# Update these values after first deploy
+
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "screen-snip-ocr"
+resolve_s3 = true
+s3_prefix = "screen-snip-ocr"
+region = "us-east-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
