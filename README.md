@@ -33,6 +33,40 @@ A serverless application that extracts text from screen captures using AWS manag
 - [AWS CLI](https://aws.amazon.com/cli/) configured with credentials
 - Python 3.12
 
+## Local Development Setup
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/arielsubia/screen-snip-ocr.git
+cd screen-snip-ocr
+```
+
+2. Create and activate a virtual environment:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+3. Install dependencies:
+
+```powershell
+pip install -r requirements-dev.txt
+```
+
+4. Run tests:
+
+```powershell
+pytest
+```
+
+5. Lint the code:
+
+```powershell
+ruff check .
+```
+
 ## Deploy
 
 First time (interactive setup):
@@ -68,13 +102,18 @@ HTTPS is required for the browser's Screen Capture API (`getDisplayMedia`).
 ├── backend/
 │   └── extract_text/
 │       ├── app.py              # Lambda handler — Textract integration
-│       └── requirements.txt    # Python dependencies
+│       └── requirements.txt    # Pinned production dependencies
 ├── frontend/
 │   ├── index.html              # Main UI
 │   ├── app.js                  # Screen capture, API calls, history
 │   └── style.css               # Dark theme styling
+├── tests/
+│   └── test_handler.py         # Unit tests for Lambda handler
+├── docs/
+│   └── architecture.png        # Architecture diagram
 ├── template.yaml               # SAM template — infrastructure definition
 ├── samconfig.toml              # SAM deploy configuration
+├── requirements-dev.txt        # Development dependencies (pytest, ruff)
 └── deploy.ps1                  # One-command deploy script
 ```
 
