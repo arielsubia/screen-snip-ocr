@@ -131,6 +131,15 @@ For personal use, this application runs within or near the AWS Free Tier:
 
 Typical cost for moderate use (10-50 captures/day): **$1-3/month**.
 
+## CI/CD
+
+Every push triggers a GitHub Actions pipeline (`.github/workflows/ci.yml`):
+
+1. **Lint** — code quality check with `ruff`
+2. **Test** — unit tests with `pytest`
+3. **Build** — `sam build` + `sam validate`
+4. **Deploy** — automatic deploy to production (only on push to `main`)
+
 ## Known Issues & Improvements
 
 For a list of known issues and planned improvements, see the [open issues](https://github.com/arielsubia/screen-snip-ocr/issues).

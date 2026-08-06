@@ -1,9 +1,8 @@
-import json
 import base64
-from unittest.mock import patch, MagicMock
-import pytest
+import json
+from unittest.mock import patch
 
-from backend.extract_text.app import lambda_handler, _response
+from backend.extract_text.app import _response, lambda_handler
 
 
 class TestLambdaHandler:
