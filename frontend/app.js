@@ -160,7 +160,7 @@ function onSelectionMove(e) {
     );
 
     // Border around selection
-    ctx.strokeStyle = "#e94560";
+    ctx.strokeStyle = "#d4768a";
     ctx.lineWidth = 2;
     ctx.setLineDash([6, 3]);
     ctx.strokeRect(rect.x, rect.y, rect.w, rect.h);
