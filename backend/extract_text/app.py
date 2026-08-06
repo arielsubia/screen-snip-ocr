@@ -1,8 +1,8 @@
-import json
 import base64
+import json
+
 import boto3
 from botocore.exceptions import ClientError
-
 
 textract_client = boto3.client("textract")
 
@@ -45,8 +45,8 @@ def lambda_handler(event, context):
         if error_code == "InvalidParameterException":
             return _response(400, {"error": "Image format not supported by Textract"})
         return _response(500, {"error": f"Textract error: {error_code}"})
-    except Exception as e:
-        return _response(500, {"error": f"Internal server error: {str(e)}"})
+    except Exception as e:  # noqa: BLE001 - intentional catch-all for Lambda error handling
+        return _response(500, {"error": f"Internal server error: {e!s}"})
 
 
 def _response(status_code, body):
