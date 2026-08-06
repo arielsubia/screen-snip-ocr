@@ -61,6 +61,8 @@ body {
     padding: 1rem;
     overflow-y: auto;
     flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
 }
 
 .sidebar h2 {
@@ -92,6 +94,29 @@ body {
 #history-list li.active {
     background: rgba(255, 255, 255, 0.12);
     color: #ffffff;
+}
+
+/* === Sidebar Footer (Logo) === */
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sidebar-logo {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.sidebar-brand {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 500;
+    letter-spacing: 0.02em;
 }
 
 /* === Main Content === */
