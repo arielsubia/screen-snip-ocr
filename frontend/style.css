@@ -6,16 +6,19 @@
 }
 
 :root {
-    --bg-primary: #1a1a2e;
-    --bg-secondary: #16213e;
-    --bg-card: #0f3460;
-    --accent: #e94560;
-    --accent-hover: #ff6b6b;
-    --text-primary: #eaeaea;
-    --text-secondary: #a0a0b0;
-    --border: #2a2a4a;
-    --radius: 8px;
-    --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    /* Paleta inspirada en el gato: gris, blanco y rosa */
+    --bg-primary: #f5f5f7;        /* blanco cálido - pecho del gato */
+    --bg-secondary: #ffffff;       /* blanco puro - patas */
+    --bg-card: #e8e8ec;            /* gris muy claro */
+    --accent: #d4768a;             /* rosa nariz */
+    --accent-hover: #e0899b;       /* rosa más suave al hover */
+    --text-primary: #4a4a55;       /* gris oscuro - lomo */
+    --text-secondary: #7a7a88;     /* gris medio */
+    --border: #d9d9e0;             /* gris borde suave */
+    --surface-dark: #5c5c6b;       /* gris oscuro para header/sidebar */
+    --surface-darker: #4a4a55;     /* gris más oscuro - cabeza */
+    --radius: 10px;
+    --shadow: 0 2px 12px rgba(90, 90, 100, 0.10);
 }
 
 body {
@@ -24,6 +27,24 @@ body {
     color: var(--text-primary);
     height: 100vh;
     overflow: hidden;
+}
+
+/* Scrollbar personalizado con la paleta gato */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
 }
 
 /* === Layout === */
@@ -35,18 +56,20 @@ body {
 /* === Sidebar === */
 .sidebar {
     width: 260px;
-    background: var(--bg-secondary);
-    border-right: 1px solid var(--border);
+    background: var(--surface-dark);
+    border-right: none;
     padding: 1rem;
     overflow-y: auto;
     flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
 }
 
 .sidebar h2 {
     font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--text-secondary);
+    color: rgba(255, 255, 255, 0.6);
     margin-bottom: 0.75rem;
 }
 
@@ -59,7 +82,7 @@ body {
     border-radius: var(--radius);
     cursor: pointer;
     font-size: 0.85rem;
-    color: var(--text-secondary);
+    color: rgba(255, 255, 255, 0.7);
     transition: background 0.2s, color 0.2s;
     margin-bottom: 0.25rem;
     white-space: nowrap;
@@ -69,8 +92,31 @@ body {
 
 #history-list li:hover,
 #history-list li.active {
-    background: var(--bg-card);
-    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+/* === Sidebar Footer (Logo) === */
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sidebar-logo {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.sidebar-brand {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 500;
+    letter-spacing: 0.02em;
 }
 
 /* === Main Content === */
@@ -88,13 +134,14 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: 0.75rem 1.5rem;
-    background: var(--bg-secondary);
-    border-bottom: 1px solid var(--border);
+    background: var(--surface-darker);
+    border-bottom: none;
 }
 
 .toolbar h1 {
     font-size: 1.2rem;
     font-weight: 600;
+    color: #ffffff;
 }
 
 .toolbar-actions {
@@ -107,15 +154,16 @@ body {
     padding: 0.5rem 1rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    background: var(--bg-card);
+    background: var(--bg-secondary);
     color: var(--text-primary);
     font-size: 0.85rem;
     cursor: pointer;
-    transition: background 0.2s, border-color 0.2s;
+    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .btn:hover {
-    background: var(--border);
+    background: var(--bg-card);
+    box-shadow: var(--shadow);
 }
 
 .btn:focus-visible {
@@ -166,6 +214,7 @@ body {
     justify-content: center;
     overflow: hidden;
     padding: 1rem;
+    box-shadow: var(--shadow);
 }
 
 .placeholder {
@@ -190,6 +239,7 @@ body {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     overflow: hidden;
+    box-shadow: var(--shadow);
 }
 
 .text-panel-header {
@@ -222,13 +272,14 @@ body {
 
 .extracted-text:focus {
     outline: none;
+    background: #ffffff;
 }
 
 /* === Loading Overlay === */
 .loading-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(26, 26, 46, 0.9);
+    background: rgba(245, 245, 247, 0.92);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -296,6 +347,6 @@ body {
         height: auto;
         max-height: 120px;
         border-right: none;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 }
