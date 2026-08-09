@@ -27,6 +27,8 @@ body {
     color: var(--text-primary);
     height: 100vh;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Scrollbar personalizado con la paleta gato */
@@ -50,7 +52,8 @@ body {
 /* === Layout === */
 .app-container {
     display: flex;
-    height: 100vh;
+    flex: 1;
+    overflow: hidden;
 }
 
 /* === Sidebar === */
@@ -96,27 +99,29 @@ body {
     color: #ffffff;
 }
 
-/* === Sidebar Footer (Logo) === */
-.sidebar-footer {
-    margin-top: auto;
-    padding-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+/* === Brand Footer (Global) === */
+.brand-footer {
+    width: 100%;
+    height: 44px;
+    background: var(--surface-darker);
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
+    flex-shrink: 0;
 }
 
-.sidebar-logo {
-    width: 32px;
-    height: 32px;
+.brand-footer-logo {
+    width: 28px;
+    height: 28px;
     object-fit: contain;
 }
 
-.sidebar-brand {
+.brand-footer-text {
     font-size: 0.8rem;
     color: rgba(255, 255, 255, 0.5);
     font-weight: 500;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.03em;
 }
 
 /* === Main Content === */
